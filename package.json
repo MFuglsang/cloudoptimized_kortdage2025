@@ -1,0 +1,33 @@
+{
+  "name": "cloudoptimized_kortdage2025",
+  "version": "1.0.0",
+  "description": "Demo-projekt til Kortdage 2025 med Express og OpenLayers",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MFuglsang/cloudoptimized_kortdage2025.git"
+  },
+  "keywords": [
+    "express",
+    "openlayers",
+    "kort",
+    "demo"
+  ],
+  "author": "Morten Fuglsang",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/MFuglsang/cloudoptimized_kortdage2025/issues"
+  },
+  "homepage": "https://github.com/MFuglsang/cloudoptimized_kortdage2025#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "ol": "^10.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
