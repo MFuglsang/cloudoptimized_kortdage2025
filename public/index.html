@@ -1,18 +1,53 @@
 <!doctype html>
 <html lang="da">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Mit basic OpenLayers-kort</title>
+<head>
+  <meta charset="utf-8" />
+  <title>Skærmkort i EPSG:25832 (uden import maps)</title>
+  <link rel="stylesheet" href="/node_modules/ol/ol.css">
+  <style>html,body,#map{height:100%;margin:0}</style>
+</head>
+<body>
+  <div id="map"></div>
 
-    <!-- OpenLayers CSS + JS (UMD build med global 'ol') -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css" />
-    <script defer src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
+  <!-- proj4 UMD giver global 'proj4' -->
+  <script src="/node_modules/proj4/dist/proj4.js"></script>
+  <!-- OpenLayers UMD giver global 'ol' -->
+  <script src="/node_modules/ol/dist/ol.js"></script>
 
-    <link rel="stylesheet" href="/styles.css" />
-    <script defer src="/app.js"></script>
-  </head>
-  <body>
-    <div id="map" class="map"></div>
-  </body>
+  <script>
+    // Registrér proj4 i OpenLayers og definér EPSG:25832
+    proj4.defs("EPSG:25832",
+      "+proj=utm +zone=32 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs +type=crs"
+    );
+    ol.proj.proj4.register(proj4);
+    const projection = ol.proj.get("EPSG:25832");
+
+    // Dataforsyningens Skærmkort (WMS)
+    const token = "3cc000a279b3d6512e32af2111baec7d"; // læg helst ikke hemmelige tokens i frontend-kode
+
+    const skaermkort = new ol.layer.Image({
+      source: new ol.source.ImageWMS({
+        url: "https://api.dataforsyningen.dk/topo_skaermkort_DAF",
+        params: {
+          VERSION: "1.3.0",
+          LAYERS: "dtk_skaermkort", // virker også i denne service
+          FORMAT: "image/png",
+          token
+        },
+        ratio: 1
+      })
+    });
+
+    new ol.Map({
+      target: "map",
+      layers: [skaermkort],
+      view: new ol.View({
+        projection,
+        center: ol.proj.fromLonLat([12.39173, 55.71787 ], "EPSG:25832"),
+        zoom: 15
+      })
+    });
+  </script>
+</body>
 </html>
+
